@@ -8,13 +8,18 @@ Optional:
     - additional_properties
     - annotations
     - connection_string
-    - connection_string_key_vault_id (alternative to connection_string - read from Key Vault instead)
-    - connection_string_key_vault_secret_name (alternative to connection_string - read from Key Vault instead)
+    - connection_string_key_vault_id (with connection_string_key_vault_secret_name, reads connection_string from Key Vault instead)
+    - connection_string_key_vault_secret_name (with connection_string_key_vault_id, reads connection_string from Key Vault instead)
     - database
     - description
     - integration_runtime_name
     - parameters
     - server_version_is_32_or_higher
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -30,6 +35,12 @@ EOT
     integration_runtime_name                = optional(string)
     parameters                              = optional(map(string))
     server_version_is_32_or_higher          = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

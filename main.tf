@@ -16,5 +16,15 @@ resource "azurerm_data_factory_linked_service_cosmosdb_mongoapi" "data_factory_l
   integration_runtime_name       = each.value.integration_runtime_name
   parameters                     = each.value.parameters
   server_version_is_32_or_higher = each.value.server_version_is_32_or_higher
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
